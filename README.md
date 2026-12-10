@@ -38,3 +38,11 @@ docker compose up
 # Sprint 20 - Autonomous Enterprise Intelligence Platform
 
 
+
+## Vercel deployment (two projects)
+
+After review, configure the frontend project root as `frontend` and framework as Next.js; configure the backend project root as `backend` and framework as FastAPI. Remove any inherited npm build/install overrides from the backend. Do not merge or deploy to production until checks pass. Git integration may create previews automatically.
+
+Frontend: run `cd frontend && npm install && npm run build`. Commit the generated package-lock.json after reviewing resolved dependencies, then use npm ci for reproducible installs. No lockfile is supplied in this change because registry access was unavailable.
+
+Backend: run `cd backend && python -m pip install -r requirements.txt`, then `uvicorn app.main:app` and verify `/health` and `/openapi.json`. Configure a unique random JWT_SECRET (at least 32 characters), DATABASE_URL and REDIS_URL using managed services; Docker Compose hostnames are local-only. Never commit actual secrets. Only the health router is currently wired; other API modules remain scaffolding. Long-running scraping and durable jobs need an external worker. Verify both preview builds and health before release.

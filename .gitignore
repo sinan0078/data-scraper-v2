@@ -41,3 +41,12 @@ dist/
 
 # Docker
 docker-compose.override.yml
+
+# Local secrets and generated frontend files
+.env.*
+!.env.example
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
